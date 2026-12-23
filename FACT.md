@@ -43,6 +43,6 @@ Checks against SLF's older files, both ODbL and frozen in December 2021, made on
 
 `scripts/build.py` keeps five of those totals as a tripwire (1937, 1951, 1970, 1999, 2021). The slf.ch table and the accident file agree by kind in all 19 shared years, 2007 to 2025, Liechtenstein included; the build repeats that check every time.
 
-All 99 deaths of 1950-51 fell in calendar 1951 too, in Swiss cantons. Some early dates are approximate, by up to 16 days; none of those falls near 1 October.
+The 99 deaths of 1950-51 were in Swiss cantons. All 95 in controlled terrain fell in calendar 1951; two touring deaths were on 22 December 1950. SLF's articles on that winter say 98. Some early dates are approximate, by up to 16 days; none of those falls near 1 October.
 
 Definitions and possible causes: Techel et al. 2016, sections 2.3 and 4.2.1 (https://doi.org/10.5194/gh-71-147-2016).

@@ -1,4 +1,4 @@
-In the winter of 1950–51, avalanches killed 95 people in Swiss buildings and on roads and ski runs. In the past 20 years they have killed 8. Avalanches still kill about 21 people a year in Switzerland, nearly all of them touring in the backcountry or skiing off-piste. This dataset counts the deaths each year since 1936–37 and says where people were.
+In the winter of 1950–51, avalanches killed 95 people in Swiss buildings and on roads and ski runs. In the past 20 years, to September 2026, they have killed 8. Avalanches still kill about 21 people a year in Switzerland, nearly all of them touring in the backcountry or skiing off-piste. This dataset counts the deaths each year since 1936–37 and says where people were.
 
 Updated annually, after the avalanche year ends in September (see Upkeep).
 
@@ -6,8 +6,8 @@ Updated annually, after the avalanche year ends in September (see Upkeep).
 
 - **The winter of 1950–51 was the worst by far.** Avalanches killed 99 people in Switzerland, all but four in buildings or on roads, railways and ski runs. The next worst years, 1942 and 1970, had 56 deaths each.
 - **Deaths in buildings and on roads have almost stopped.** Up to 1976 they were more than four in ten of the total, counting railways and ski runs too. In the past 20 years they were one in fifty, and 15 of those years had none. The last deaths recorded in or around a building were in February 1999.
-- **Off-piste deaths rose, then levelled off.** They averaged one a year up to 1946, about nine a year in 1977–1986 and about six in the past ten years.
-- **Touring kills about as many people as it did 80 years ago.** The average was 13 a year up to 1946 and is 13 now, after a peak of 20 in 1977–1986.
+- **Off-piste deaths rose, then fell back.** They averaged one a year up to 1946, about nine a year in 1977–1986 and about six in the past ten years.
+- **Touring deaths go up and down with no clear trend.** They averaged 13 a year in 1937–1946, 20 in 1977–1986, 17 in 2007–2016 and 13 in the past ten years. Single winters range from 5 to 19 in that last stretch alone.
 - **The latest year was a little below average.** Avalanches killed 18 people in 2025–26: 12 touring and 6 off-piste.
 
 ## Data
@@ -27,6 +27,7 @@ Average deaths a year in nine ten-year periods, counted back from the latest yea
 
 ## Caveats
 
+- **SLF gives two totals for 1950–51.** Its [articles on that winter](https://www.slf.ch/en/metanavigation/im-fokus/avalanche-winter-1951/) say 98 deaths; its accident file, used here, has 99.
 - **Switzerland only.** The 99 deaths in 1950–51 don't include those elsewhere in the Alps. SLF's file also has five accidents in Liechtenstein, which killed six people; they are left out here.
 - **Twelve deaths are "unclear".** The record puts them in both groups or in neither.
 - **These are counts, not risk.** The data doesn't say how many people go touring or off-piste.
