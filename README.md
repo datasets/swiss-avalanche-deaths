@@ -44,4 +44,4 @@ The totals also match SLF's [older yearly file](https://doi.org/10.16904/14) in 
 
 ## Upkeep
 
-Living: a [GitHub Actions workflow](https://github.com/datasets/swiss-avalanche-deaths/blob/main/.github/workflows/update.yml) downloads both SLF sources on 23 October and 23 January. A new year comes first from SLF's table, then from the accident file. The build stops if the two disagree or a year is missing. To refresh by hand, run `scripts/fetch.py` and then `scripts/build.py` (Python 3, standard library only).
+Living: a [GitHub Actions workflow](https://github.com/datasets/swiss-avalanche-deaths/blob/main/.github/workflows/update.yml) downloads SLF's table of the past 20 years on 23 October and 23 January, which brings in each new year. The build stops if the table and the accident file disagree or a year is missing. The accident file is downloaded by hand, because EnviDat asks automated programs to stay off its dataset pages: run `scripts/fetch.py --all` and then `scripts/build.py` (Python 3, standard library only).

@@ -8,11 +8,13 @@
       "bytes": 185227,
       "sha256": "d7241030c8ffb764c72d139be2f3af4b3b0af1689140643dff56a19190bf40d6",
       "doi": "10.16904/envidat.412",
-      "licence": "CC BY 4.0"
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-23"
     },
     {
       "name": "slf-last-20-years.csv",
       "url": "https://www.slf.ch/en/avalanches/avalanches-and-avalanche-accidents/avalanche-accidents-of-the-past-20-years/",
+      "retrieved": "2026-12-23",
       "bytes": 222170,
       "sha256": "fbbf82dad91e946de314cfcd1f8c84ce3f61dc846e6df0ab591b7250ffe10540",
       "note": "date, canton, activity code and deaths taken from the page; size and hash are the page's",
