@@ -1,7 +1,7 @@
 {
   "name": "swiss-avalanche-deaths",
   "title": "Avalanche Deaths in Switzerland by Year",
-  "description": "People killed by avalanches in Switzerland each year since 1937, and where they were. In 1951, 95 died in buildings or on roads and ski runs; in the past 20 years, 8. About 21 a year still die, nearly all touring or off-piste.",
+  "description": "Avalanches killed 95 people in Swiss buildings and on roads and ski runs in 1951, but only 8 in the past 20 years. About 21 people a year still die, nearly all touring or off-piste. Deaths each year since 1937, and where people were.",
   "keywords": [
     "avalanche deaths",
     "avalanche fatalities",
@@ -511,11 +511,7 @@
           {
             "mark": {
               "type": "line",
-              "strokeWidth": 3,
-              "point": {
-                "size": 45,
-                "filled": true
-              }
+              "strokeWidth": 3
             },
             "encoding": {
               "tooltip": [
