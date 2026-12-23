@@ -1,0 +1,600 @@
+{
+  "name": "swiss-avalanche-deaths",
+  "title": "Avalanche Deaths in Switzerland by Year",
+  "description": "People killed by avalanches in Switzerland each year since 1937, and where they were. In 1951, 95 died in buildings or on roads and ski runs; in the past 20 years, 8. About 21 a year still die, nearly all touring or off-piste.",
+  "keywords": [
+    "avalanche deaths",
+    "avalanche fatalities",
+    "switzerland",
+    "swiss alps",
+    "off-piste skiing",
+    "ski touring",
+    "backcountry skiing",
+    "avalanche accidents",
+    "natural hazards",
+    "slf"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WSL Institute for Snow and Avalanche Research SLF: Fatal avalanche accidents in Switzerland since 1936/37 (EnviDat)",
+      "path": "https://doi.org/10.16904/envidat.412"
+    },
+    {
+      "title": "WSL Institute for Snow and Avalanche Research SLF: Fatal avalanche accidents of the past 20 years (2025-26)",
+      "path": "https://www.slf.ch/en/avalanches/avalanches-and-avalanche-accidents/avalanche-accidents-of-the-past-20-years/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 800,
+    "gate": {
+      "minRows": 90,
+      "key": "year",
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/avalanche-deaths.csv": {
+          "minRows": 90,
+          "key": "year",
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/by-ten-years.csv": {
+          "minRows": 9,
+          "key": "period_number",
+          "maxKeyLoss": 0,
+          "dateField": "last_year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/avalanche-deaths.csv",
+      "name": "deaths",
+      "title": "Avalanche deaths in Switzerland each year since 1937",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year ending in September: 1951 runs from October 1950 to September 1951.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "winter",
+            "type": "string",
+            "description": "The same year written as a winter, such as 2025-26."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "People killed by avalanches in Switzerland that year. Liechtenstein is left out."
+          },
+          {
+            "name": "deaths_controlled",
+            "type": "integer",
+            "description": "Deaths in controlled terrain: in or just outside buildings, and on roads, railways, ski runs and marked winter paths, where an authority is responsible for safety."
+          },
+          {
+            "name": "deaths_uncontrolled",
+            "type": "integer",
+            "description": "Deaths in uncontrolled terrain: touring and off-piste, where people judge the danger for themselves."
+          },
+          {
+            "name": "deaths_unclear",
+            "type": "integer",
+            "description": "Deaths the record places in both groups or in neither."
+          },
+          {
+            "name": "buildings",
+            "type": "integer",
+            "description": "Deaths marked only as in or around buildings."
+          },
+          {
+            "name": "roads_railways_ski_runs",
+            "type": "integer",
+            "description": "Deaths marked only as on a road, railway, ski run or other transport route."
+          },
+          {
+            "name": "buildings_or_roads",
+            "type": "integer",
+            "description": "Deaths in accidents marked as both of these."
+          },
+          {
+            "name": "touring",
+            "type": "integer",
+            "description": "Deaths marked only as touring: on skis, snowboard, snowshoes or foot in the backcountry."
+          },
+          {
+            "name": "off_piste",
+            "type": "integer",
+            "description": "Deaths marked only as off-piste: away from the open runs, generally reached from a ski area."
+          },
+          {
+            "name": "touring_or_off_piste",
+            "type": "integer",
+            "description": "Deaths in accidents marked as both touring and off-piste."
+          },
+          {
+            "name": "fatal_accidents",
+            "type": "integer",
+            "description": "Avalanche accidents in which at least one person died."
+          },
+          {
+            "name": "average_deaths_20_years",
+            "type": "number",
+            "description": "Average deaths a year over the 20 years ending in this one. Blank before 1956."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "accident file (SLF's file on EnviDat) or slf.ch table (the table on SLF's website, for the latest year).",
+            "constraints": {
+              "enum": [
+                "accident file",
+                "slf.ch table"
+              ]
+            }
+          }
+        ],
+        "primaryKey": "year"
+      }
+    },
+    {
+      "path": "data/by-ten-years.csv",
+      "name": "by-ten-years",
+      "title": "Average avalanche deaths a year in nine ten-year periods",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period_number",
+            "type": "integer",
+            "description": "1 is the oldest period, 9 the latest.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "First and last year, counted back in tens from the latest."
+          },
+          {
+            "name": "first_year",
+            "type": "integer",
+            "description": "First year of the period (it starts the October before)."
+          },
+          {
+            "name": "last_year",
+            "type": "integer",
+            "description": "Last year of the period."
+          },
+          {
+            "name": "average_deaths",
+            "type": "number",
+            "description": "Average deaths a year."
+          },
+          {
+            "name": "average_controlled",
+            "type": "number",
+            "description": "Average deaths a year in buildings and on roads, railways and ski runs."
+          },
+          {
+            "name": "average_uncontrolled",
+            "type": "number",
+            "description": "Average deaths a year touring and off-piste."
+          },
+          {
+            "name": "average_unclear",
+            "type": "number",
+            "description": "Average deaths a year not clearly in either group."
+          },
+          {
+            "name": "average_touring",
+            "type": "number",
+            "description": "Average deaths a year marked only as touring."
+          },
+          {
+            "name": "average_off_piste",
+            "type": "number",
+            "description": "Average deaths a year marked only as off-piste."
+          },
+          {
+            "name": "average_touring_or_off_piste",
+            "type": "number",
+            "description": "Average deaths a year in accidents marked as both touring and off-piste."
+          }
+        ],
+        "primaryKey": "period_number"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "deaths-by-year",
+      "title": "Avalanches killed 95 people in Swiss buildings and on roads and ski runs in 1950–51, but 8 in the past 20 years",
+      "description": "Each bar is a year from October to September, named by the year it ends. Deaths in or near buildings and on roads, railways and ski runs were more than four in ten of the total up to 1976, and 2% in the past 20 years. The total has moved much less: 24 a year up to 1976, 21 now. Twelve deaths since 1937 aren't clearly in either group.",
+      "resources": [
+        "deaths"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.deaths_controlled)",
+            "as": "Buildings, roads and ski runs"
+          },
+          {
+            "calculate": "toNumber(datum.deaths_uncontrolled)",
+            "as": "Touring and off-piste"
+          },
+          {
+            "calculate": "toNumber(datum.deaths_unclear)",
+            "as": "Unclear"
+          },
+          {
+            "fold": [
+              "Buildings, roads and ski runs",
+              "Touring and off-piste",
+              "Unclear"
+            ],
+            "as": [
+              "where",
+              "n"
+            ]
+          },
+          {
+            "calculate": "datum.where === 'Buildings, roads and ski runs' ? 0 : datum.where === 'Touring and off-piste' ? datum['Buildings, roads and ski runs'] : datum['Buildings, roads and ski runs'] + datum['Touring and off-piste']",
+            "as": "y0"
+          },
+          {
+            "calculate": "datum.y0 + datum.n",
+            "as": "y1"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "values": [
+                1940,
+                1950,
+                1960,
+                1970,
+                1980,
+                1990,
+                2000,
+                2010,
+                2020
+              ],
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1935.5,
+              "domainMax": 2027.5,
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "size": 5
+            },
+            "encoding": {
+              "y": {
+                "field": "y0",
+                "type": "quantitative",
+                "title": "Avalanche deaths, October to September",
+                "scale": {
+                  "domain": [
+                    0,
+                    105
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    0,
+                    25,
+                    50,
+                    75,
+                    100
+                  ],
+                  "tickSize": 0,
+                  "domain": false
+                }
+              },
+              "y2": {
+                "field": "y1"
+              },
+              "color": {
+                "field": "where",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Buildings, roads and ski runs",
+                    "Touring and off-piste",
+                    "Unclear"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#b6bcc6",
+                    "#e3e6eb"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelFontSize": 12,
+                  "symbolType": "square",
+                  "labelLimit": 260,
+                  "columns": 3
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "winter",
+                  "title": "Winter"
+                },
+                {
+                  "field": "where",
+                  "title": "Where"
+                },
+                {
+                  "field": "n",
+                  "title": "Deaths"
+                },
+                {
+                  "field": "deaths",
+                  "title": "All deaths that year"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1951 && datum.where === 'Unclear'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": 7,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1950–51: 99 deaths"
+            },
+            "encoding": {
+              "y": {
+                "field": "y1",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "touring-and-off-piste",
+      "title": "Off-piste avalanches now kill about 6 people a year in Switzerland, up from 1 in 1937–1946; touring kills 13",
+      "description": "Average deaths a year over ten years at a time. Touring means trips on skis, snowboard, snowshoes or foot in the backcountry; off-piste is usually reached from a ski lift. Both peaked in 1977–1986, at 20 and 9 a year. Touring deaths are back where they were in 1937–1946, though the data doesn't say how many people go.",
+      "resources": [
+        "by-ten-years"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.period_number)",
+            "as": "pn"
+          },
+          {
+            "calculate": "toNumber(datum.average_touring)",
+            "as": "Touring"
+          },
+          {
+            "calculate": "toNumber(datum.average_off_piste)",
+            "as": "Off-piste"
+          },
+          {
+            "calculate": "toNumber(datum.average_controlled)",
+            "as": "Buildings, roads and ski runs"
+          },
+          {
+            "fold": [
+              "Touring",
+              "Off-piste",
+              "Buildings, roads and ski runs"
+            ],
+            "as": [
+              "where",
+              "n"
+            ]
+          },
+          {
+            "calculate": "datum.n < 1 ? format(datum.n, '.1f') : format(datum.n, '.0f')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "period",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "pn",
+              "op": "max",
+              "order": "ascending"
+            },
+            "axis": {
+              "labelAngle": 0,
+              "ticks": false,
+              "labelFontSize": 11,
+              "labelExpr": "split(datum.label, '–')",
+              "labelLineHeight": 13
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Average deaths a year",
+            "scale": {
+              "domain": [
+                0,
+                22
+              ],
+              "nice": false
+            },
+            "axis": {
+              "values": [
+                0,
+                5,
+                10,
+                15,
+                20
+              ],
+              "tickSize": 0,
+              "domain": false
+            }
+          },
+          "color": {
+            "field": "where",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Touring",
+                "Off-piste",
+                "Buildings, roads and ski runs"
+              ],
+              "range": [
+                "#8b929d",
+                "#2563eb",
+                "#111827"
+              ]
+            },
+            "legend": null
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 3,
+              "point": {
+                "size": 45,
+                "filled": true
+              }
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "period",
+                  "title": "Years"
+                },
+                {
+                  "field": "where",
+                  "title": "Where"
+                },
+                {
+                  "field": "n",
+                  "title": "Average deaths a year"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.pn === 1 || datum.pn === 5 || datum.pn === 9"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -13,
+              "fontSize": 12,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.pn === 8 && datum.where === 'Touring'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -16,
+              "fontSize": 13,
+              "text": "Touring"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.pn === 7 && datum.where === 'Off-piste'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -14,
+              "fontSize": 13,
+              "text": "Off-piste"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.pn === 2 && datum.where === 'Buildings, roads and ski runs'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -14,
+              "fontSize": 13,
+              "text": "Buildings, roads and ski runs"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

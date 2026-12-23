@@ -1,0 +1,23 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "slf-fatal-accidents.csv",
+      "url": "https://www.envidat.ch/dataset/91c9414e-13ce-49c2-9b1e-3ccc9e4a5314/resource/907dc25c-1e66-4e9c-8c22-050e5b08a917/download/avalanche_accidents_fatal_switzerland_since_1936.csv",
+      "bytes": 185227,
+      "sha256": "d7241030c8ffb764c72d139be2f3af4b3b0af1689140643dff56a19190bf40d6",
+      "doi": "10.16904/envidat.412",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "slf-last-20-years.csv",
+      "url": "https://www.slf.ch/en/avalanches/avalanches-and-avalanche-accidents/avalanche-accidents-of-the-past-20-years/",
+      "bytes": 222170,
+      "sha256": "fbbf82dad91e946de314cfcd1f8c84ce3f61dc846e6df0ab591b7250ffe10540",
+      "note": "date, canton, activity code and deaths taken from the page; size and hash are the page's",
+      "firstYear": 2007,
+      "lastYear": 2026
+    }
+  ]
+}
