@@ -279,10 +279,9 @@
         "encoding": {
           "x": {
             "field": "yr",
-            "type": "quantitative",
+            "type": "ordinal",
             "title": null,
             "axis": {
-              "format": "d",
               "values": [
                 1940,
                 1950,
@@ -294,21 +293,20 @@
                 2010,
                 2020
               ],
-              "grid": false
+              "grid": false,
+              "labelAngle": 0,
+              "ticks": true
             },
             "scale": {
-              "domainMin": 1935.5,
-              "domainMax": 2027.5,
-              "nice": false,
-              "zero": false
+              "paddingInner": 0.35,
+              "paddingOuter": 0.5
             }
           }
         },
         "layer": [
           {
             "mark": {
-              "type": "bar",
-              "size": 5
+              "type": "bar"
             },
             "encoding": {
               "y": {
